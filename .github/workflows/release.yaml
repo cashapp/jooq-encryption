@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0
 
@@ -25,13 +25,13 @@ jobs:
           git branch -r --contains ${{ github.ref }} | grep -q "origin/main" || exit 1
 
       - name: Setup JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4.9.1
         with:
           distribution: zulu
           java-version: 21
 
       - name: Verify release tag
-        uses: cashapp/check-signature-action@4a792302844562be691e29acc1a4d129503dec39
+        uses: cashapp/check-signature-action@v0.2.0
         id: check-tag-sig
         env:
           GH_TOKEN: ${{ github.token }}
